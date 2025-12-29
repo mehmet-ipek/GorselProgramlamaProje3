@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiApp4.Pages.WeatherPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="HavaDurumu">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ÜST BAR -->
+        <HorizontalStackLayout
+            Padding="12"
+            Spacing="12">
+
+            <Label
+                Text="HavaDurumu"
+                FontSize="22"
+                FontAttributes="Bold"
+                VerticalOptions="Center"/>
+
+            <!-- REFRESH -->
+            <Button
+                Text="⟳"
+                WidthRequest="44"
+                HeightRequest="44"
+                CornerRadius="22"
+                Clicked="Refresh_Clicked"/>
+
+            <!-- ADD -->
+            <Button
+                Text="➕"
+                WidthRequest="44"
+                HeightRequest="44"
+                CornerRadius="22"
+                BackgroundColor="#4B2BE6"
+                TextColor="White"
+                Clicked="AddCity_Clicked"/>
+        </HorizontalStackLayout>
+
+        <!-- ŞEHİR LİSTESİ -->
+        <CollectionView
+            x:Name="CityList"
+            Grid.Row="1"
+            Margin="10">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Frame
+                        CornerRadius="12"
+                        Padding="10"
+                        Margin="0,0,0,12"
+                        HasShadow="True">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <!-- ŞEHİR BAŞLIĞI -->
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label
+                                    Text="{Binding Name}"
+                                    FontSize="18"
+                                    FontAttributes="Bold"/>
+
+                                <Button
+                                    Text="❌"
+                                    BackgroundColor="Transparent"
+                                    TextColor="Red"
+                                    Grid.Column="1"
+                                    Clicked="DeleteCity_Clicked"/>
+                            </Grid>
+
+                            <!-- MGM 5 GÜNLÜK GÖRSEL -->
+                            <Image
+                                Source="{Binding Source}"
+                                Aspect="AspectFit"
+                                HeightRequest="140"
+                                HorizontalOptions="Start"/>
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

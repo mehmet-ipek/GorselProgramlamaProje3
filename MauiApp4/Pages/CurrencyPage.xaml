@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiApp4.Pages.CurrencyPage"
+    Title="Currency">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="📊 Canlı Döviz, Altın ve Borsa"
+                   FontSize="22"
+                   FontAttributes="Bold" />
+
+            <Label x:Name="LastUpdateLabel"
+                   FontSize="12"
+                   TextColor="Gray" />
+
+            <!-- 🔘 Filtreler -->
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Tümü" Clicked="All_Clicked"/>
+                <Button Text="Döviz" Clicked="Doviz_Clicked"/>
+                <Button Text="Altın" Clicked="Altin_Clicked"/>
+                <Button Text="Borsa" Clicked="Borsa_Clicked"/>
+                <Button Text="🔄" Clicked="Refresh_Clicked"/>
+            </HorizontalStackLayout>
+
+            <!-- 🔹 TABLO BAŞLIĞI  -->
+            <Grid Padding="8"
+                  ColumnDefinitions="2*,*,*,*,*"
+                  BackgroundColor="#EEEEEE">
+
+                <Label Text="Tür" FontAttributes="Bold"/>
+                <Label Text="Alış" Grid.Column="1" FontAttributes="Bold" TextColor="Green"/>
+                <Label Text="Satış" Grid.Column="2" FontAttributes="Bold" TextColor="Red"/>
+                <Label Text="Fark" Grid.Column="3" FontAttributes="Bold"/>
+                <Label Text="Yön" Grid.Column="4" FontAttributes="Bold"/>
+            </Grid>
+
+            <!-- 🔹 TABLO İÇERİĞİ -->
+            <CollectionView x:Name="CurrencyList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="8"
+                               BorderColor="#DDD"
+                               CornerRadius="10"
+                               HasShadow="False">
+
+                            <Grid ColumnDefinitions="2*,*,*,*,*"
+                                  VerticalOptions="Center">
+
+                                <Label Text="{Binding Name}"
+                                       FontAttributes="Bold"/>
+
+                                <Label Text="{Binding Buy}"
+                                       Grid.Column="1"
+                                       TextColor="Green"/>
+
+                                <Label Text="{Binding Sell}"
+                                       Grid.Column="2"
+                                       TextColor="Red"/>
+
+                                <Label Text="{Binding ChangeText}"
+                                       Grid.Column="3"/>
+
+                                <Label Text="{Binding Arrow}"
+                                       Grid.Column="4"
+                                       TextColor="{Binding ArrowColor}"
+                                       FontSize="18"/>
+                            </Grid>
+
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

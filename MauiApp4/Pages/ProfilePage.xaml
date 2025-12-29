@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiApp4.Pages.ProfilePage"
+    Title="Profil">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="18"
+            HorizontalOptions="Center">
+
+            <!-- 📸 PROFİL FOTO -->
+            <Frame WidthRequest="140"
+                   HeightRequest="140"
+                   CornerRadius="70"
+                   Padding="0"
+                   HasShadow="False"
+                   BorderColor="#DDDDDD"
+                   HorizontalOptions="Center">
+
+                <Image Source="profile.jpg"
+                       Aspect="AspectFill"/>
+            </Frame>
+
+            <!-- 👤 AD SOYAD -->
+            <Label
+                Text="MEHMET İPEK"
+                FontSize="22"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"/>
+
+            <!-- 🎓 ÖĞRENCİ NUMARASI -->
+            <Label
+                Text="23010310039"
+                FontSize="16"
+                HorizontalOptions="Center"/>
+
+            <!-- 🏫 ÜNİVERSİTE / BÖLÜM -->
+            <Label
+                Text="Bartın Üniversitesi"
+                FontSize="14"
+                TextColor="Gray"
+                HorizontalOptions="Center"/>
+
+            <Label
+                Text="Bilgisayar Mühendisliği"
+                FontSize="14"
+                TextColor="Gray"
+                HorizontalOptions="Center"/>
+
+            <BoxView HeightRequest="1"
+                     BackgroundColor="#DDDDDD"
+                     Margin="0,20"/>
+
+            <!-- 🔐 KULLANICI BİLGİLERİ (FIREBASE) -->
+            <Label Text="Kullanıcı Adı:"
+                   FontAttributes="Bold"/>
+
+            <Label x:Name="UsernameLabel"/>
+
+            <Label Text="Email:"
+                   FontAttributes="Bold"/>
+
+            <Label x:Name="EmailLabel"/>
+
+            <!-- 🚪 ÇIKIŞ -->
+            <Button
+                Text="Çıkış Yap"
+                BackgroundColor="Red"
+                TextColor="White"
+                CornerRadius="12"
+                Margin="0,20,0,0"
+                Clicked="Logout_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

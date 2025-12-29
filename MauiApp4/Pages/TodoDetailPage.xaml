@@ -1,0 +1,24 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiApp4.Pages.TodoDetailPage"
+    Title="Görev Detayı">
+
+    <VerticalStackLayout Padding="20" Spacing="10">
+
+        <Entry x:Name="TitleEntry" Placeholder="Başlık"/>
+        <Entry x:Name="DetailEntry" Placeholder="Detay"/>
+
+        <DatePicker x:Name="DatePicker"/>
+        <TimePicker x:Name="TimePicker"/>
+
+        <CheckBox x:Name="DoneCheck"/>
+        <Label Text="Yapıldı"/>
+
+        <Button Text="Kaydet"
+                BackgroundColor="Green"
+                TextColor="White"
+                Clicked="Save_Clicked"/>
+
+    </VerticalStackLayout>
+</ContentPage>

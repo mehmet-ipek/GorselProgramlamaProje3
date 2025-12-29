@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiApp4.Pages.RegisterPage"
+    Title="Kayıt Ol">
+
+    <VerticalStackLayout Padding="30" Spacing="15">
+
+        <Label
+            Text="Kayıt Ol"
+            FontSize="24"
+            HorizontalOptions="Center" />
+
+        <Entry
+            x:Name="UsernameEntry"
+            Placeholder="Kullanıcı Adı" />
+
+        <Entry
+            x:Name="EmailEntry"
+            Placeholder="Email" />
+
+        <Entry
+            x:Name="PasswordEntry"
+            Placeholder="Parola"
+            IsPassword="True" />
+
+        <Button
+            Text="Kayıt Ol"
+            Clicked="Register_Clicked" />
+
+        <Button
+            Text="Geri dön"
+            BackgroundColor="Transparent"
+            TextColor="Blue"
+            Clicked="GoLogin_Clicked" />
+
+    </VerticalStackLayout>
+</ContentPage>

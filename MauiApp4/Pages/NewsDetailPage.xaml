@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp4.Pages.NewsDetailPage"
+             Title="Haber Detayı"
+             BackgroundColor="{AppThemeBinding Light=White, Dark=#1c1c1e}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="0,0,0,20">
+
+            <!-- HABER GÖRSELİ -->
+            <Image Source="{Binding ImageUrl}"
+                   Aspect="AspectFill"
+                   HeightRequest="250"
+                   HorizontalOptions="Fill" />
+
+            <VerticalStackLayout Spacing="10" Padding="16">
+
+                <!-- TARİH -->
+                <Label Text="{Binding PubDate}"
+                       TextColor="Gray"
+                       FontSize="12" />
+
+                <!-- BAŞLIK -->
+                <Label Text="{Binding Title}"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                       LineBreakMode="WordWrap" />
+
+                <!-- AÇIKLAMA -->
+                <Label Text="{Binding CleanDescription}"
+                       FontSize="16"
+                       TextColor="{AppThemeBinding Light=#333, Dark=#ccc}"
+                       LineBreakMode="WordWrap" />
+
+                <!-- PAYLAŞ -->
+                <Button Text="Haberi Paylaş"
+                        BackgroundColor="#512BD4"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        Clicked="Share_Clicked" />
+
+                <!-- DEVAMI -->
+                <Label Text="Haberin Devamı:"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       Margin="0,20,0,5" />
+
+                <!-- ✅ MASAÜSTÜNE UYUMLU GENİŞ WEBVIEW -->
+                <Frame CornerRadius="10"
+                       Padding="0"
+                       HasShadow="False"
+                       BorderColor="LightGray"
+                       HorizontalOptions="Fill"
+                       VerticalOptions="Fill">
+
+                    <WebView Source="{Binding Link}"
+                             HeightRequest="600"
+                             HorizontalOptions="Fill"
+                             VerticalOptions="Fill" />
+                </Frame>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

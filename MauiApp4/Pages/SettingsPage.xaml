@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiApp4.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Ayarlar">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <Label
+            Text="Ayarlar"
+            FontSize="22"
+            FontAttributes="Bold"/>
+
+        <!-- KOYU TEMA -->
+        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+            <Label
+                Text="Koyu Tema"
+                FontSize="16"
+                VerticalOptions="Center"/>
+
+            <Switch
+                x:Name="DarkThemeSwitch"
+                Grid.Column="1"
+                Toggled="DarkTheme_Toggled"/>
+        </Grid>
+
+    </VerticalStackLayout>
+</ContentPage>

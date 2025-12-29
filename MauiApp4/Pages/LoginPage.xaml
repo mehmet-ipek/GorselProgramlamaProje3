@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiApp4.Pages.LoginPage"
+    Title="Giriş">
+
+    <VerticalStackLayout Padding="30" Spacing="15">
+
+        <Label
+            Text="Oturum Aç"
+            FontSize="24"
+            HorizontalOptions="Center" />
+
+        <Entry
+            x:Name="EmailEntry"
+            Placeholder="Email" />
+
+        <Entry
+            x:Name="PasswordEntry"
+            Placeholder="Parola"
+            IsPassword="True" />
+
+        <Button
+            Text="Giriş Yap"
+            Clicked="Login_Clicked" />
+
+        <Button
+            Text="Hesabın yoksa kayıt ol"
+            BackgroundColor="Transparent"
+            TextColor="Blue"
+            Clicked="GoRegister_Clicked" />
+
+    </VerticalStackLayout>
+</ContentPage>

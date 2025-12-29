@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiApp4.Pages.TodoPage"
+    Title="Yapılacaklar">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <!-- EKLEME -->
+            <Entry x:Name="TitleEntry"
+                   Placeholder="Başlık" />
+
+            <Entry x:Name="DetailEntry"
+                   Placeholder="Detay" />
+
+            <DatePicker x:Name="DatePicker" />
+
+            <!-- 24 SAAT FORMAT İPUCU -->
+            <TimePicker x:Name="TimePicker"
+                        Format="HH:mm" />
+
+            <Button Text="Ekle"
+                    BackgroundColor="#5A32EA"
+                    TextColor="White"
+                    Clicked="AddTodo_Clicked"/>
+
+            <!-- LİSTE -->
+            <CollectionView x:Name="TodoList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Frame Padding="10"
+                               Margin="4"
+                               BorderColor="#DDD"
+                               CornerRadius="8">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <!-- BAŞLIK -->
+                                <HorizontalStackLayout Spacing="8">
+                                    <CheckBox IsChecked="{Binding IsDone}"
+                                              CheckedChanged="Todo_CheckedChanged"/>
+
+                                    <Label Text="{Binding Title}"
+                                           FontAttributes="Bold">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label"
+                                                         Binding="{Binding IsDone}"
+                                                         Value="True">
+                                                <Setter Property="TextDecorations"
+                                                        Value="Strikethrough"/>
+                                                <Setter Property="TextColor"
+                                                        Value="Gray"/>
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </HorizontalStackLayout>
+
+                                <!-- DETAY -->
+                                <Label Text="{Binding Detail}"
+                                       FontSize="12"
+                                       TextColor="Gray"/>
+
+                                <!-- TARİH / SAAT -->
+                                <Label Text="{Binding Date}"
+                                       FontSize="11"/>
+
+                                <Label Text="{Binding Time}"
+                                       FontSize="11"/>
+
+                                <!-- BUTONLAR -->
+                                <HorizontalStackLayout Spacing="10">
+                                    <Button Text="Detay"
+                                            CommandParameter="{Binding .}"
+                                            Clicked="Detail_Clicked"/>
+
+                                    <Button Text="Sil"
+                                            TextColor="Red"
+                                            CommandParameter="{Binding .}"
+                                            Clicked="DeleteTodo_Clicked"/>
+                                </HorizontalStackLayout>
+
+                            </VerticalStackLayout>
+                        </Frame>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
